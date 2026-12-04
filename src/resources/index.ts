@@ -5,9 +5,10 @@ export {
   Audiences,
   type AudienceMember,
   type AudienceMemberRequest,
-  type AudienceListMembersResponse,
   type AudienceAddMembersParams,
+  type AudienceListMembersParams,
   type AudienceRemoveMembersParams,
+  type AudienceMembersEntriesCursor,
 } from './audiences';
 export { BulkOperations, type BulkOperation } from './bulk-operations';
 export { Channels } from './channels/channels';

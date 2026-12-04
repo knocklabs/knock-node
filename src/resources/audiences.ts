@@ -1,9 +1,9 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../core/resource';
-import * as Shared from './shared';
 import * as UsersAPI from './users/users';
 import { APIPromise } from '../core/api-promise';
+import { EntriesCursor, type EntriesCursorParams, PagePromise } from '../core/pagination';
 import { buildHeaders } from '../internal/headers';
 import { RequestOptions } from '../internal/request-options';
 import { path } from '../internal/utils/path';
@@ -44,13 +44,30 @@ export class Audiences extends APIResource {
   /**
    * Returns a paginated list of members for the specified audience.
    *
+   * Static audiences list members by the time they were added, newest first.
+   *
+   * Dynamic audiences list their current members ordered by user ID. They support
+   * only forward pagination with `after` and return a `null` `total_count`.
+   *
    * @example
    * ```ts
-   * const response = await client.audiences.listMembers('key');
+   * // Automatically fetches more pages as needed.
+   * for await (const audienceMember of client.audiences.listMembers(
+   *   'key',
+   * )) {
+   *   // ...
+   * }
    * ```
    */
-  listMembers(key: string, options?: RequestOptions): APIPromise<AudienceListMembersResponse> {
-    return this._client.get(path`/v1/audiences/${key}/members`, options);
+  listMembers(
+    key: string,
+    query: AudienceListMembersParams | null | undefined = {},
+    options?: RequestOptions,
+  ): PagePromise<AudienceMembersEntriesCursor, AudienceMember> {
+    return this._client.getAPIList(path`/v1/audiences/${key}/members`, EntriesCursor<AudienceMember>, {
+      query,
+      ...options,
+    });
   }
 
   /**
@@ -71,6 +88,8 @@ export class Audiences extends APIResource {
     });
   }
 }
+
+export type AudienceMembersEntriesCursor = EntriesCursor<AudienceMember>;
 
 /**
  * An audience member.
@@ -122,21 +141,6 @@ export interface AudienceMemberRequest {
   tenant?: string | null;
 }
 
-/**
- * A paginated list of audience members.
- */
-export interface AudienceListMembersResponse {
-  /**
-   * A list of audience members.
-   */
-  entries: Array<AudienceMember>;
-
-  /**
-   * Pagination information for a list of resources.
-   */
-  page_info: Shared.PageInfo;
-}
-
 export interface AudienceAddMembersParams {
   /**
    * Body param: A list of audience members to add. You can add up to 1,000 members
@@ -150,6 +154,8 @@ export interface AudienceAddMembersParams {
   create_audience?: boolean;
 }
 
+export interface AudienceListMembersParams extends EntriesCursorParams {}
+
 export interface AudienceRemoveMembersParams {
   /**
    * A list of audience members to remove. You can remove up to 1,000 members per
@@ -162,8 +168,9 @@ export declare namespace Audiences {
   export {
     type AudienceMember as AudienceMember,
     type AudienceMemberRequest as AudienceMemberRequest,
-    type AudienceListMembersResponse as AudienceListMembersResponse,
+    type AudienceMembersEntriesCursor as AudienceMembersEntriesCursor,
     type AudienceAddMembersParams as AudienceAddMembersParams,
+    type AudienceListMembersParams as AudienceListMembersParams,
     type AudienceRemoveMembersParams as AudienceRemoveMembersParams,
   };
 }

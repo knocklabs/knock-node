@@ -31,9 +31,10 @@ import * as API from './resources/index';
 import { APIPromise } from './core/api-promise';
 import {
   AudienceAddMembersParams,
-  AudienceListMembersResponse,
+  AudienceListMembersParams,
   AudienceMember,
   AudienceMemberRequest,
+  AudienceMembersEntriesCursor,
   AudienceRemoveMembersParams,
   Audiences,
 } from './resources/audiences';
@@ -1100,8 +1101,9 @@ export declare namespace Knock {
     Audiences as Audiences,
     type AudienceMember as AudienceMember,
     type AudienceMemberRequest as AudienceMemberRequest,
-    type AudienceListMembersResponse as AudienceListMembersResponse,
+    type AudienceMembersEntriesCursor as AudienceMembersEntriesCursor,
     type AudienceAddMembersParams as AudienceAddMembersParams,
+    type AudienceListMembersParams as AudienceListMembersParams,
     type AudienceRemoveMembersParams as AudienceRemoveMembersParams,
   };
 
