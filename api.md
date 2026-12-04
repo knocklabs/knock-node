@@ -367,9 +367,10 @@ Types:
 
 - <code><a href="./src/resources/audiences.ts">AudienceMember</a></code>
 - <code><a href="./src/resources/audiences.ts">AudienceMemberRequest</a></code>
+- <code><a href="./src/resources/audiences.ts">AudienceListMembersResponse</a></code>
 
 Methods:
 
 - <code title="post /v1/audiences/{key}/members">client.audiences.<a href="./src/resources/audiences.ts">addMembers</a>(key, { ...params }) -> void</code>
-- <code title="get /v1/audiences/{key}/members">client.audiences.<a href="./src/resources/audiences.ts">listMembers</a>(key, { ...params }) -> AudienceMembersEntriesCursor</code>
+- <code title="get /v1/audiences/{key}/members">client.audiences.<a href="./src/resources/audiences.ts">listMembers</a>(key, { ...params }) -> AudienceListMembersResponse</code>
 - <code title="delete /v1/audiences/{key}/members">client.audiences.<a href="./src/resources/audiences.ts">removeMembers</a>(key, { ...params }) -> void</code>
