@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.43.0](https://github.com/knocklabs/knock-node/compare/v1.42.0...v1.43.0) (2026-12-08)
+
+
+### Features
+
+* update api spec to v0.1.1867 ([9a5eaac](https://github.com/knocklabs/knock-node/commit/9a5eaac425c980923ce39a2d4f2f19bf86237e1a))
+
 ## [1.42.0](https://github.com/knocklabs/knock-node/compare/v1.41.1...v1.42.0) (2026-12-04)
 
 
