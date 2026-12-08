@@ -46,8 +46,14 @@ export class Audiences extends APIResource {
    *
    * Static audiences list members by the time they were added, newest first.
    *
-   * Dynamic audiences list their current members ordered by user ID and return a
-   * `null` `total_count`.
+   * Dynamic audiences list their current members ordered by user ID. They support
+   * only forward pagination with `after` and return a `null` `total_count`.
+   *
+   * The rate limit depends on the audience type. Static audiences use tier 4, and
+   * dynamic audiences use tier 2. Requests for static audiences and requests for
+   * dynamic audiences count against separate limits. We plan to change this endpoint
+   * to tier 2 for all audience types in a future release. Design your integration
+   * for tier 2 now.
    *
    * @example
    * ```ts
@@ -183,14 +189,15 @@ export interface AudienceListMembersParams {
   after?: string;
 
   /**
-   * The cursor to fetch entries before.
+   * The cursor to fetch entries before. Static audiences only.
    */
   before?: string;
 
   /**
    * The number of members per page (defaults to 25). Static audiences return at most
-   * 25 members per page, and dynamic audiences return at most 50. A larger value
-   * returns the maximum.
+   * 25 members per page, and dynamic audiences return at most 1,000. A larger value
+   * returns the maximum. For dynamic audiences, set `page_size` up to 1,000 to list
+   * many members.
    */
   page_size?: number;
 }
