@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.42.0](https://github.com/knocklabs/knock-node/compare/v1.41.1...v1.42.0) (2026-12-04)
+
+
+### Features
+
+* Add cursor paging and page size when listing audience members (v0.1.1862) ([c02656a](https://github.com/knocklabs/knock-node/commit/c02656aec37dd76cfe97b12cbf448b4ddedd6781))
+* Filter and read workflow recipient runs with the new exited status (v0.1.1835) ([0581601](https://github.com/knocklabs/knock-node/commit/058160174bb9e72cdf3fa4d482ca819d006b8bc5))
+
+
+### Bug Fixes
+
+* List members response page info reshaped, breaking existing parsers (v0.1.1864) ([64d4258](https://github.com/knocklabs/knock-node/commit/64d425825b2e2f78c0680057f50b7bd0c4a681a4))
+
 ## [1.41.1](https://github.com/knocklabs/knock-node/compare/v1.41.0...v1.41.1) (2026-11-09)
 
 
