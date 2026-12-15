@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.44.0](https://github.com/knocklabs/knock-node/compare/v1.43.0...v1.44.0) (2026-12-15)
+
+
+### Features
+
+* Trigger workflow calls accept an optional idempotency-key header (v0.1.1868) ([1fadd8c](https://github.com/knocklabs/knock-node/commit/1fadd8c8b02a5a01189336773f89e4e990724cbe))
+
 ## [1.43.0](https://github.com/knocklabs/knock-node/compare/v1.42.0...v1.43.0) (2026-12-08)
 
 
