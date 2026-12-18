@@ -257,6 +257,7 @@ describe('resource bulk', () => {
     const response = await client.users.bulk.setPreferences({
       preferences: {
         id: 'default',
+        __persistence_strategy__: 'merge',
         categories: {
           marketing: false,
           transactional: {

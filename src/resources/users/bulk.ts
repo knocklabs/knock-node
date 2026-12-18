@@ -52,42 +52,25 @@ export class Bulk extends APIResource {
   /**
    * Bulk sets the preferences for up to 1,000 users at a time. The preference
    * set `:id` can be either `default` or a `tenant.id`. Learn more
-   * about [per-tenant preferences](/preferences/tenant-preferences). Note that this
-   * is a destructive operation and will replace any existing users' preferences with
-   * the preferences sent.
+   * about [per-tenant preferences](/preferences/tenant-preferences). By default,
+   * this replaces each user's specified preference set. Set
+   * `__persistence_strategy__` to `merge` inside `preferences` to update only the
+   * supplied preferences.
    *
    * @example
    * ```ts
-   * const bulkOperation =
-   *   await client.users.bulk.setPreferences({
-   *     preferences: {
-   *       categories: {
-   *         marketing: false,
-   *         transactional: { channel_types: { email: false } },
-   *       },
-   *       channel_types: { email: true },
-   *       channels: {
-   *         '2f641633-95d3-4555-9222-9f1eb7888a80': {
-   *           conditions: [
-   *             {
-   *               argument: 'US',
-   *               operator: 'equal_to',
-   *               variable: 'recipient.country_code',
-   *             },
-   *           ],
-   *         },
-   *         'aef6e715-df82-4ab6-b61e-b743e249f7b6': true,
-   *       },
-   *       commercial_subscribed: true,
-   *       id: 'default',
-   *       workflows: {
-   *         'dinosaurs-loose': {
-   *           channel_types: { email: false },
-   *         },
-   *       },
-   *     },
-   *     user_ids: ['user_1', 'user_2'],
-   *   });
+   * const bulkOperation = await client.users.bulk.setPreferences({
+   *   preferences: {
+   *     __persistence_strategy__: 'merge',
+   *     categories: { ... },
+   *     channel_types: { ... },
+   *     channels: { ... },
+   *     commercial_subscribed: true,
+   *     id: 'default',
+   *     workflows: { ... },
+   *   },
+   *   user_ids: ['user_1', 'user_2'],
+   * });
    * ```
    */
   setPreferences(
@@ -114,8 +97,9 @@ export interface BulkIdentifyParams {
 
 export interface BulkSetPreferencesParams {
   /**
-   * A preference set to apply in a bulk operation. Always replaces existing
-   * preferences for the specified set.
+   * A preference set to apply in a bulk operation. Replaces the specified set by
+   * default. Set `__persistence_strategy__` to `merge` to preserve unspecified
+   * preferences.
    */
   preferences: BulkSetPreferencesParams.Preferences;
 
@@ -127,14 +111,21 @@ export interface BulkSetPreferencesParams {
 
 export namespace BulkSetPreferencesParams {
   /**
-   * A preference set to apply in a bulk operation. Always replaces existing
-   * preferences for the specified set.
+   * A preference set to apply in a bulk operation. Replaces the specified set by
+   * default. Set `__persistence_strategy__` to `merge` to preserve unspecified
+   * preferences.
    */
   export interface Preferences {
     /**
      * Identifier for the preference set to update. Can be `default` or a tenant ID.
      */
     id?: string;
+
+    /**
+     * Controls how the preference set is persisted. 'replace' will completely replace
+     * the preference set, 'merge' will merge with existing preferences.
+     */
+    __persistence_strategy__?: 'merge' | 'replace';
 
     /**
      * An object where the key is the category and the values are the preference
