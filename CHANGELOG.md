@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.45.0](https://github.com/knocklabs/knock-node/compare/v1.44.0...v1.45.0) (2026-12-18)
+
+
+### Features
+
+* Bulk set preferences now accepts a persistence strategy, merge or replace (v0.1.1872) ([13cd9e6](https://github.com/knocklabs/knock-node/commit/13cd9e6fe23977e6eb56840b089ae14f15daf4e9))
+
 ## [1.44.0](https://github.com/knocklabs/knock-node/compare/v1.43.0...v1.44.0) (2026-12-15)
 
 
