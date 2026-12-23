@@ -314,7 +314,7 @@ By default, a token can access everything that belongs to its user. Set `explici
 ```ts
 const token = await signUserToken('user-1', {
   explicitGrants: true,
-  grants: [buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserFeedRead, Grants.MessagesRead])],
+  grants: [buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserFeedRead, Grants.MessageRead])],
 });
 ```
 

@@ -10,10 +10,10 @@ export enum Grants {
   ChannelDataRead = 'channel_data/read',
   ChannelDataWrite = 'channel_data/write',
   UserFeedRead = 'user/feed_read',
-  MessagesRead = 'messages/read',
-  MessagesUpdate = 'messages/update',
+  MessageRead = 'message/read',
+  MessageUpdate = 'message/update',
   PreferenceCenterRead = 'preference_center/read',
-  SchedulesRead = 'schedules/read',
+  ScheduleRead = 'schedule/read',
 }
 
 /**
