@@ -47,9 +47,7 @@ By default, a token can access everything that belongs to its user. Set `explici
 ```ts
 const token = await signUserToken('user-1', {
   explicitGrants: true,
-  grants: [
-    buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserFeedRead, Grants.UserMessageRead]),
-  ],
+  grants: [buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserFeedRead, Grants.MessagesRead])],
 });
 ```
 
@@ -64,9 +62,10 @@ The SDK provides several predefined grants:
 - `Grants.ChannelDataRead` - Access to read channel data
 - `Grants.ChannelDataWrite` - Access to write channel data
 - `Grants.UserFeedRead` - Access to read user feed
-- `Grants.UserMessageRead` - Access to read the user's messages on every channel
-- `Grants.UserMessageUpdate` - Access to update the status of the user's messages, and to delete them
-- `Grants.UserPreferenceCenterRead` - Access to read the preference center config for the user
+- `Grants.MessagesRead` - Access to read the user's messages on every channel
+- `Grants.MessagesUpdate` - Access to update the status of the user's messages, and to delete them
+- `Grants.PreferenceCenterRead` - Access to read the preference center config for the user
+- `Grants.SchedulesRead` - Access to read the user's schedules
 
 ### Running the Examples
 

@@ -47,7 +47,7 @@ describe('signUserToken', () => {
     expect(signUserToken).toBeDefined();
   });
 
-  it('should include the write, message and preference center grants', async () => {
+  it('should include every new grant', async () => {
     const token = await signUserToken('user-1', {
       signingKey,
       grants: [
@@ -56,9 +56,10 @@ describe('signUserToken', () => {
           Grants.MsTeamsChannelsWrite,
         ]),
         buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
-          Grants.UserMessageRead,
-          Grants.UserMessageUpdate,
-          Grants.UserPreferenceCenterRead,
+          Grants.MessagesRead,
+          Grants.MessagesUpdate,
+          Grants.PreferenceCenterRead,
+          Grants.SchedulesRead,
         ]),
       ],
     });
@@ -69,9 +70,10 @@ describe('signUserToken', () => {
         'ms_teams/channels_write': [],
       },
       'https://api.knock.app/v1/users/user-1': {
-        'user/message_read': [],
-        'user/message_update': [],
-        'user/preference_center_read': [],
+        'messages/read': [],
+        'messages/update': [],
+        'preference_center/read': [],
+        'schedules/read': [],
       },
     });
   });
