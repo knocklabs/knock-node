@@ -55,7 +55,10 @@ describe('signUserToken', () => {
           Grants.SlackChannelsWrite,
           Grants.MsTeamsChannelsWrite,
         ]),
-        buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserMessageRead]),
+        buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
+          Grants.UserMessageRead,
+          Grants.UserMessageUpdate,
+        ]),
       ],
     });
 
@@ -64,7 +67,10 @@ describe('signUserToken', () => {
         'slack/channels_write': [],
         'ms_teams/channels_write': [],
       },
-      'https://api.knock.app/v1/users/user-1': { 'user/message_read': [] },
+      'https://api.knock.app/v1/users/user-1': {
+        'user/message_read': [],
+        'user/message_update': [],
+      },
     });
   });
 

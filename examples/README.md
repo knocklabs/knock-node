@@ -65,6 +65,7 @@ The SDK provides several predefined grants:
 - `Grants.ChannelDataWrite` - Access to write channel data
 - `Grants.UserFeedRead` - Access to read user feed
 - `Grants.UserMessageRead` - Access to read the user's messages on every channel
+- `Grants.UserMessageUpdate` - Access to update the status of the user's messages, and to delete them
 
 ### Running the Examples
 

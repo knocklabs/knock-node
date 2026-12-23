@@ -11,6 +11,7 @@ export enum Grants {
   ChannelDataWrite = 'channel_data/write',
   UserFeedRead = 'user/feed_read',
   UserMessageRead = 'user/message_read',
+  UserMessageUpdate = 'user/message_update',
 }
 
 /**
