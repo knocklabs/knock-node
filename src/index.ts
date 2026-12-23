@@ -26,6 +26,7 @@ export {
 export {
   buildUserTokenGrant,
   Grants,
+  GrantsVersion,
   maybePrepareUserTokenGrants,
   ObjectTokenEntity,
   signUserToken,

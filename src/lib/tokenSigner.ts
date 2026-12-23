@@ -4,10 +4,12 @@
 
 import { type JWTHeaderParameters, type JWTPayload, SignJWT, importPKCS8 } from 'jose';
 import { uuid4 } from '../internal/utils/uuid';
-import type { TokenEntity, TokenGrant, TokenGrantOptions } from './userTokens';
+import type { GrantsVersion, TokenEntity, TokenGrant, TokenGrantOptions } from './userTokens';
 
 // Default hostname for Knock API
 const DEFAULT_HOSTNAME = 'https://api.knock.app';
+
+const SUPPORTED_GRANTS_VERSIONS: readonly GrantsVersion[] = [1, 2];
 
 /**
  * Options for signing a user token
@@ -29,6 +31,20 @@ export interface SignUserTokenOptions {
    * Grants to include in the token
    */
   grants?: TokenGrant[] | undefined;
+
+  /**
+   * The version of the grant rules that Knock applies to the token. On version 2, connecting and
+   * disconnecting Slack or Microsoft Teams requires `Grants.SlackChannelsWrite` or
+   * `Grants.MsTeamsChannelsWrite`. When not provided, Knock uses its default version.
+   */
+  grantsVersion?: GrantsVersion | undefined;
+
+  /**
+   * If true, limits the token to the access listed in `grants`. Otherwise, the token can access
+   * everything that belongs to the user, whether or not it's listed in `grants`.
+   * @default false
+   */
+  explicitGrants?: boolean | undefined;
 
   /**
    * If true, generates a JWT ID (jti) and includes it in the token
@@ -132,6 +148,13 @@ export function buildUserTokenGrant(entity: TokenEntity, grants: TokenGrantOptio
  */
 export async function signUserToken(userId: string, options?: SignUserTokenOptions): Promise<string> {
   const signingKey = prepareSigningKey(options?.signingKey);
+  const grantsVersion = options?.grantsVersion;
+  if (grantsVersion !== undefined && !SUPPORTED_GRANTS_VERSIONS.includes(grantsVersion)) {
+    throw new Error(
+      `Unsupported grants version: ${grantsVersion}. Must be one of ${SUPPORTED_GRANTS_VERSIONS.join(', ')}.`,
+    );
+  }
+
   // JWT NumericDates specified in seconds
   const currentTime = Math.floor(Date.now() / 1000);
   // Default to 1 hour from now
@@ -145,6 +168,8 @@ export async function signUserToken(userId: string, options?: SignUserTokenOptio
   const payload: JWTPayload = {
     sub: userId,
     grants: maybePrepareUserTokenGrants(options?.grants),
+    ...(grantsVersion !== undefined && { grants_version: grantsVersion }),
+    ...(options?.explicitGrants && { explicit_grants: true }),
     iat: currentTime,
     exp: currentTime + expireInSeconds,
     ...(options?.shouldGenerateJti && { jti: uuid4() }),

@@ -294,14 +294,31 @@ const token = await signUserToken('user-1', {
   expiresInSeconds: 43200,
   // Generate a unique JWT ID (jti) to ensure token uniqueness (optional)
   shouldGenerateJti: true,
+  // Require the write grants to connect and disconnect Slack or Microsoft Teams
+  grantsVersion: 2,
   // Grants for tenant and object access
   grants: [
-    // Grant access to a tenant
-    buildUserTokenGrant({ type: 'tenant', id: 'tenant-id' }, [Grants.SlackChannelsRead]),
+    // Let the user connect Slack for a tenant and read its channels
+    buildUserTokenGrant({ type: 'tenant', id: 'tenant-id' }, [Grants.SlackChannelsWrite]),
     // Grant access to specific objects
     buildUserTokenGrant({ type: 'object', id: 'object-id', collection: 'videos' }, [
       Grants.ChannelDataRead,
       Grants.ChannelDataWrite,
+    ]),
+  ],
+});
+```
+
+By default, a token can access everything that belongs to its user. Set `explicitGrants` to limit the token to the grants you list:
+
+```ts
+const token = await signUserToken('user-1', {
+  explicitGrants: true,
+  grants: [
+    buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
+      Grants.FeedRead,
+      Grants.FeedUpdate,
+      Grants.MessageRead,
     ]),
   ],
 });

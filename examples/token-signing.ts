@@ -48,10 +48,12 @@ async function advancedTokenSigning() {
       expiresInSeconds: 43200,
       // Custom signing key (normally from environment variable)
       signingKey,
+      // Require the write grants to connect and disconnect Slack or Microsoft Teams
+      grantsVersion: 2,
       // Grants for tenant and object access
       grants: [
-        // Grant access to a tenant
-        buildUserTokenGrant({ type: 'tenant', id: 'jurassic-park' }, [Grants.SlackChannelsRead]),
+        // Let the user connect Slack for a tenant and read its channels
+        buildUserTokenGrant({ type: 'tenant', id: 'jurassic-park' }, [Grants.SlackChannelsWrite]),
 
         // Grant access to specific objects
         buildUserTokenGrant({ type: 'object', id: 'dinosaurs-loose', collection: 'videos' }, [

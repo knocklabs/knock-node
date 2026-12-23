@@ -27,14 +27,31 @@ import { signUserToken, buildUserTokenGrant, Grants } from '@knocklabs/node';
 const token = await signUserToken('user-1', {
   // Token valid for 12 hours (43200 seconds)
   expiresInSeconds: 43200,
+  // Require the write grants to connect and disconnect Slack or Microsoft Teams
+  grantsVersion: 2,
   // Grants for tenant and object access
   grants: [
-    // Grant access to a tenant
-    buildUserTokenGrant({ type: 'tenant', id: 'tenant-id' }, [Grants.SlackChannelsRead]),
+    // Let the user connect Slack for a tenant and read its channels
+    buildUserTokenGrant({ type: 'tenant', id: 'tenant-id' }, [Grants.SlackChannelsWrite]),
     // Grant access to specific objects
     buildUserTokenGrant({ type: 'object', id: 'object-id', collection: 'videos' }, [
       Grants.ChannelDataRead,
       Grants.ChannelDataWrite,
+    ]),
+  ],
+});
+```
+
+By default, a token can access everything that belongs to its user. Set `explicitGrants` to limit the token to the grants you list:
+
+```ts
+const token = await signUserToken('user-1', {
+  explicitGrants: true,
+  grants: [
+    buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
+      Grants.FeedRead,
+      Grants.FeedUpdate,
+      Grants.MessageRead,
     ]),
   ],
 });
@@ -45,10 +62,30 @@ const token = await signUserToken('user-1', {
 The SDK provides several predefined grants:
 
 - `Grants.SlackChannelsRead` - Access to read Slack channels
+- `Grants.SlackChannelsWrite` - Access to connect and disconnect Slack, and to read Slack channels
 - `Grants.MsTeamsChannelsRead` - Access to read Microsoft Teams channels
+- `Grants.MsTeamsChannelsWrite` - Access to connect and disconnect Microsoft Teams, and to read Microsoft Teams channels
 - `Grants.ChannelDataRead` - Access to read channel data
 - `Grants.ChannelDataWrite` - Access to write channel data
-- `Grants.UserFeedRead` - Access to read user feed
+- `Grants.UserRead` - Access to read the user's profile
+- `Grants.UserWrite` - Access to update the user's profile
+- `Grants.UserFeedRead` - Access to read user feed. `Grants.FeedRead` is the newer name
+- `Grants.UserFeedWrite` - Access to update the status of items in the user's feed, such as marking them as read. `Grants.FeedUpdate` is the newer name
+- `Grants.UserGuideRead` - Access to read the user's guides. `Grants.GuideRead` is the newer name
+- `Grants.UserGuideWrite` - Access to update the status of the user's guides, such as marking them as seen. `Grants.GuideUpdate` is the newer name
+- `Grants.PreferencesRead` - Access to read a user's or object's preferences
+- `Grants.PreferencesWrite` - Access to write a user's or object's preferences
+- `Grants.ObjectRead` - Access to read an object
+- `Grants.ObjectWrite` - Access to update an object
+- `Grants.FeedRead` - Access to read the user's feed
+- `Grants.FeedUpdate` - Access to update the status of items in the user's feed, such as marking them as read
+- `Grants.GuideRead` - Access to read the user's guides
+- `Grants.GuideUpdate` - Access to update the status of the user's guides, such as marking them as seen
+- `Grants.MessageRead` - Access to read the user's messages on every channel
+- `Grants.MessageUpdate` - Access to update the status of the user's messages
+- `Grants.MessageDelete` - Access to delete the user's messages
+- `Grants.PreferenceCenterRead` - Access to read the preference center config for the user
+- `Grants.ScheduleRead` - Access to read the user's schedules
 
 ### Running the Examples
 
