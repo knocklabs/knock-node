@@ -316,8 +316,8 @@ const token = await signUserToken('user-1', {
   explicitGrants: true,
   grants: [
     buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
-      Grants.UserFeedRead,
-      Grants.UserFeedWrite,
+      Grants.FeedRead,
+      Grants.FeedUpdate,
       Grants.MessageRead,
     ]),
   ],

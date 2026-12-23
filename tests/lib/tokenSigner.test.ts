@@ -58,6 +58,11 @@ describe('signUserToken', () => {
         buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
           Grants.MessageRead,
           Grants.MessageUpdate,
+          Grants.MessageDelete,
+          Grants.FeedRead,
+          Grants.FeedUpdate,
+          Grants.GuideRead,
+          Grants.GuideUpdate,
           Grants.PreferenceCenterRead,
           Grants.ScheduleRead,
         ]),
@@ -72,6 +77,11 @@ describe('signUserToken', () => {
       'https://api.knock.app/v1/users/user-1': {
         'message/read': [],
         'message/update': [],
+        'message/delete': [],
+        'feed/read': [],
+        'feed/update': [],
+        'guide/read': [],
+        'guide/update': [],
         'preference_center/read': [],
         'schedule/read': [],
       },

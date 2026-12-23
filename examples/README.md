@@ -49,8 +49,8 @@ const token = await signUserToken('user-1', {
   explicitGrants: true,
   grants: [
     buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
-      Grants.UserFeedRead,
-      Grants.UserFeedWrite,
+      Grants.FeedRead,
+      Grants.FeedUpdate,
       Grants.MessageRead,
     ]),
   ],
@@ -69,16 +69,21 @@ The SDK provides several predefined grants:
 - `Grants.ChannelDataWrite` - Access to write channel data
 - `Grants.UserRead` - Access to read the user's profile
 - `Grants.UserWrite` - Access to update the user's profile
-- `Grants.UserFeedRead` - Access to read user feed
-- `Grants.UserFeedWrite` - Access to update the status of items in the user's feed, such as marking them as read
-- `Grants.UserGuideRead` - Access to read the user's guides
-- `Grants.UserGuideWrite` - Access to update the status of the user's guides, such as marking them as seen
+- `Grants.UserFeedRead` - Access to read user feed. `Grants.FeedRead` is the newer name
+- `Grants.UserFeedWrite` - Access to update the status of items in the user's feed, such as marking them as read. `Grants.FeedUpdate` is the newer name
+- `Grants.UserGuideRead` - Access to read the user's guides. `Grants.GuideRead` is the newer name
+- `Grants.UserGuideWrite` - Access to update the status of the user's guides, such as marking them as seen. `Grants.GuideUpdate` is the newer name
 - `Grants.PreferencesRead` - Access to read a user's or object's preferences
 - `Grants.PreferencesWrite` - Access to write a user's or object's preferences
 - `Grants.ObjectRead` - Access to read an object
 - `Grants.ObjectWrite` - Access to update an object
+- `Grants.FeedRead` - Access to read the user's feed
+- `Grants.FeedUpdate` - Access to update the status of items in the user's feed, such as marking them as read
+- `Grants.GuideRead` - Access to read the user's guides
+- `Grants.GuideUpdate` - Access to update the status of the user's guides, such as marking them as seen
 - `Grants.MessageRead` - Access to read the user's messages on every channel
-- `Grants.MessageUpdate` - Access to update the status of the user's messages, and to delete them
+- `Grants.MessageUpdate` - Access to update the status of the user's messages
+- `Grants.MessageDelete` - Access to delete the user's messages
 - `Grants.PreferenceCenterRead` - Access to read the preference center config for the user
 - `Grants.ScheduleRead` - Access to read the user's schedules
 

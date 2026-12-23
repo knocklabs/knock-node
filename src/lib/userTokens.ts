@@ -19,8 +19,13 @@ export enum Grants {
   PreferencesWrite = 'preferences/write',
   ObjectRead = 'object/read',
   ObjectWrite = 'object/write',
+  FeedRead = 'feed/read',
+  FeedUpdate = 'feed/update',
+  GuideRead = 'guide/read',
+  GuideUpdate = 'guide/update',
   MessageRead = 'message/read',
   MessageUpdate = 'message/update',
+  MessageDelete = 'message/delete',
   PreferenceCenterRead = 'preference_center/read',
   ScheduleRead = 'schedule/read',
 }
