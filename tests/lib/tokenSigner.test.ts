@@ -78,6 +78,47 @@ describe('signUserToken', () => {
     });
   });
 
+  it('should include the user, preference and object grants', async () => {
+    const token = await signUserToken('user-1', {
+      signingKey,
+      grants: [
+        buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
+          Grants.UserRead,
+          Grants.UserWrite,
+          Grants.UserFeedWrite,
+          Grants.UserGuideRead,
+          Grants.UserGuideWrite,
+          Grants.PreferencesRead,
+          Grants.PreferencesWrite,
+        ]),
+        buildUserTokenGrant({ type: 'object', collection: 'projects', id: 'p1' }, [
+          Grants.PreferencesRead,
+          Grants.PreferencesWrite,
+          Grants.ObjectRead,
+          Grants.ObjectWrite,
+        ]),
+      ],
+    });
+
+    expect(decodeJwtPayloadRecord(token)['grants']).toEqual({
+      'https://api.knock.app/v1/users/user-1': {
+        'user/read': [],
+        'user/write': [],
+        'user/feed_write': [],
+        'user/guide_read': [],
+        'user/guide_write': [],
+        'preferences/read': [],
+        'preferences/write': [],
+      },
+      'https://api.knock.app/v1/objects/projects/p1': {
+        'preferences/read': [],
+        'preferences/write': [],
+        'object/read': [],
+        'object/write': [],
+      },
+    });
+  });
+
   describe('grantsVersion', () => {
     it.each([1, 2] as const)('should set the grants_version claim to %s', async (grantsVersion) => {
       const token = await signUserToken('user-1', { signingKey, grantsVersion });

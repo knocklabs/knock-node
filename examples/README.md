@@ -47,7 +47,13 @@ By default, a token can access everything that belongs to its user. Set `explici
 ```ts
 const token = await signUserToken('user-1', {
   explicitGrants: true,
-  grants: [buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserFeedRead, Grants.MessageRead])],
+  grants: [
+    buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
+      Grants.UserFeedRead,
+      Grants.UserFeedWrite,
+      Grants.MessageRead,
+    ]),
+  ],
 });
 ```
 
@@ -61,7 +67,16 @@ The SDK provides several predefined grants:
 - `Grants.MsTeamsChannelsWrite` - Access to connect and disconnect Microsoft Teams, and to read Microsoft Teams channels
 - `Grants.ChannelDataRead` - Access to read channel data
 - `Grants.ChannelDataWrite` - Access to write channel data
+- `Grants.UserRead` - Access to read the user's profile
+- `Grants.UserWrite` - Access to update the user's profile
 - `Grants.UserFeedRead` - Access to read user feed
+- `Grants.UserFeedWrite` - Access to update the status of items in the user's feed, such as marking them as read
+- `Grants.UserGuideRead` - Access to read the user's guides
+- `Grants.UserGuideWrite` - Access to update the status of the user's guides, such as marking them as seen
+- `Grants.PreferencesRead` - Access to read a user's or object's preferences
+- `Grants.PreferencesWrite` - Access to write a user's or object's preferences
+- `Grants.ObjectRead` - Access to read an object
+- `Grants.ObjectWrite` - Access to update an object
 - `Grants.MessageRead` - Access to read the user's messages on every channel
 - `Grants.MessageUpdate` - Access to update the status of the user's messages, and to delete them
 - `Grants.PreferenceCenterRead` - Access to read the preference center config for the user
