@@ -47,7 +47,7 @@ describe('signUserToken', () => {
     expect(signUserToken).toBeDefined();
   });
 
-  it('should include the write and message grants', async () => {
+  it('should include the write, message and preference center grants', async () => {
     const token = await signUserToken('user-1', {
       signingKey,
       grants: [
@@ -58,6 +58,7 @@ describe('signUserToken', () => {
         buildUserTokenGrant({ type: 'user', id: 'user-1' }, [
           Grants.UserMessageRead,
           Grants.UserMessageUpdate,
+          Grants.UserPreferenceCenterRead,
         ]),
       ],
     });
@@ -70,6 +71,7 @@ describe('signUserToken', () => {
       'https://api.knock.app/v1/users/user-1': {
         'user/message_read': [],
         'user/message_update': [],
+        'user/preference_center_read': [],
       },
     });
   });

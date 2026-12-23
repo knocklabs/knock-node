@@ -12,6 +12,7 @@ export enum Grants {
   UserFeedRead = 'user/feed_read',
   UserMessageRead = 'user/message_read',
   UserMessageUpdate = 'user/message_update',
+  UserPreferenceCenterRead = 'user/preference_center_read',
 }
 
 /**

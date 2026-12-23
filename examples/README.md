@@ -66,6 +66,7 @@ The SDK provides several predefined grants:
 - `Grants.UserFeedRead` - Access to read user feed
 - `Grants.UserMessageRead` - Access to read the user's messages on every channel
 - `Grants.UserMessageUpdate` - Access to update the status of the user's messages, and to delete them
+- `Grants.UserPreferenceCenterRead` - Access to read the preference center config for the user
 
 ### Running the Examples
 
