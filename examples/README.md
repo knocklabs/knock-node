@@ -27,10 +27,12 @@ import { signUserToken, buildUserTokenGrant, Grants } from '@knocklabs/node';
 const token = await signUserToken('user-1', {
   // Token valid for 12 hours (43200 seconds)
   expiresInSeconds: 43200,
+  // Require the write grants to connect and disconnect Slack or Microsoft Teams
+  grantsVersion: 2,
   // Grants for tenant and object access
   grants: [
-    // Grant access to a tenant
-    buildUserTokenGrant({ type: 'tenant', id: 'tenant-id' }, [Grants.SlackChannelsRead]),
+    // Let the user connect Slack for a tenant and read its channels
+    buildUserTokenGrant({ type: 'tenant', id: 'tenant-id' }, [Grants.SlackChannelsWrite]),
     // Grant access to specific objects
     buildUserTokenGrant({ type: 'object', id: 'object-id', collection: 'videos' }, [
       Grants.ChannelDataRead,
@@ -40,15 +42,29 @@ const token = await signUserToken('user-1', {
 });
 ```
 
+By default, a token can access everything that belongs to its user. Set `explicitGrants` to limit the token to the grants you list:
+
+```ts
+const token = await signUserToken('user-1', {
+  explicitGrants: true,
+  grants: [
+    buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserFeedRead, Grants.UserMessageRead]),
+  ],
+});
+```
+
 ### Available Grants
 
 The SDK provides several predefined grants:
 
 - `Grants.SlackChannelsRead` - Access to read Slack channels
+- `Grants.SlackChannelsWrite` - Access to connect and disconnect Slack, and to read Slack channels
 - `Grants.MsTeamsChannelsRead` - Access to read Microsoft Teams channels
+- `Grants.MsTeamsChannelsWrite` - Access to connect and disconnect Microsoft Teams, and to read Microsoft Teams channels
 - `Grants.ChannelDataRead` - Access to read channel data
 - `Grants.ChannelDataWrite` - Access to write channel data
 - `Grants.UserFeedRead` - Access to read user feed
+- `Grants.UserMessageRead` - Access to read the user's messages on every channel
 
 ### Running the Examples
 

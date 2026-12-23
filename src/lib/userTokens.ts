@@ -4,11 +4,19 @@
 
 export enum Grants {
   SlackChannelsRead = 'slack/channels_read',
+  SlackChannelsWrite = 'slack/channels_write',
   MsTeamsChannelsRead = 'ms_teams/channels_read',
+  MsTeamsChannelsWrite = 'ms_teams/channels_write',
   ChannelDataRead = 'channel_data/read',
   ChannelDataWrite = 'channel_data/write',
   UserFeedRead = 'user/feed_read',
+  UserMessageRead = 'user/message_read',
 }
+
+/**
+ * The versions of the grant rules that a user token can opt in to
+ */
+export type GrantsVersion = 1 | 2;
 
 export type TokenGrantOptions = Grants[];
 

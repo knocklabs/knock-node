@@ -1,4 +1,4 @@
-import { buildUserTokenGrant, signUserToken } from '@knocklabs/node';
+import { buildUserTokenGrant, Grants, signUserToken } from '@knocklabs/node';
 import { generateKeyPairSync } from 'node:crypto';
 
 const UUID_V4_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -45,6 +45,57 @@ describe('signUserToken', () => {
 
   it('is exported from root of package', () => {
     expect(signUserToken).toBeDefined();
+  });
+
+  it('should include the write and message grants', async () => {
+    const token = await signUserToken('user-1', {
+      signingKey,
+      grants: [
+        buildUserTokenGrant({ type: 'tenant', id: 'acme' }, [
+          Grants.SlackChannelsWrite,
+          Grants.MsTeamsChannelsWrite,
+        ]),
+        buildUserTokenGrant({ type: 'user', id: 'user-1' }, [Grants.UserMessageRead]),
+      ],
+    });
+
+    expect(decodeJwtPayloadRecord(token)['grants']).toEqual({
+      'https://api.knock.app/v1/objects/$tenants/acme': {
+        'slack/channels_write': [],
+        'ms_teams/channels_write': [],
+      },
+      'https://api.knock.app/v1/users/user-1': { 'user/message_read': [] },
+    });
+  });
+
+  describe('grantsVersion', () => {
+    it.each([1, 2] as const)('should set the grants_version claim to %s', async (grantsVersion) => {
+      const token = await signUserToken('user-1', { signingKey, grantsVersion });
+      expect(decodeJwtPayloadRecord(token)['grants_version']).toBe(grantsVersion);
+    });
+
+    it('should not include grants_version by default', async () => {
+      const token = await signUserToken('user-1', { signingKey });
+      expect(decodeJwtPayloadRecord(token)).not.toHaveProperty('grants_version');
+    });
+
+    it.each([0, 3, '2', null])('should reject the unsupported version %p', async (grantsVersion) => {
+      await expect(
+        signUserToken('user-1', { signingKey, grantsVersion: grantsVersion as any }),
+      ).rejects.toThrow('Unsupported grants version');
+    });
+  });
+
+  describe('explicitGrants', () => {
+    it('should set the explicit_grants claim when true', async () => {
+      const token = await signUserToken('user-1', { signingKey, explicitGrants: true });
+      expect(decodeJwtPayloadRecord(token)['explicit_grants']).toBe(true);
+    });
+
+    it.each([false, undefined])('should not include explicit_grants when %s', async (explicitGrants) => {
+      const token = await signUserToken('user-1', { signingKey, explicitGrants });
+      expect(decodeJwtPayloadRecord(token)).not.toHaveProperty('explicit_grants');
+    });
   });
 
   describe('shouldGenerateJti', () => {
