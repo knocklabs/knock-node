@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.46.0](https://github.com/knocklabs/knock-node/compare/v1.45.0...v1.46.0) (2026-12-23)
+
+
+### Features
+
+* **PLA-4443:** support grants version 2 and new user token grants ([#177](https://github.com/knocklabs/knock-node/issues/177)) ([fd6578c](https://github.com/knocklabs/knock-node/commit/fd6578ca2076f8c49d2cbd994409382e5ab94b3f))
+
 ## [1.45.0](https://github.com/knocklabs/knock-node/compare/v1.44.0...v1.45.0) (2026-12-18)
 
 
